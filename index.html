@@ -67,9 +67,6 @@
       font-size: 13.5px;
       transition: 0.2s;
       white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
     .tab:hover { color: #fff; background-color: #1e293baa; }
     .tab.active {
@@ -89,9 +86,9 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 16px;
+      font-size: 17px;
       cursor: pointer;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 6px;
     }
     .nav-btn:hover { background-color: var(--bg-card); color: #fff; }
@@ -112,14 +109,14 @@
       border: none;
       color: #e2e8f0;
       padding: 8px 0;
-      font-size: 13px;
+      font-size: 13.5px;
       outline: none;
     }
     .go-btn {
       background-color: var(--accent);
       color: #090d16;
       border: none;
-      padding: 7px 16px;
+      padding: 8px 18px;
       border-radius: 20px;
       font-weight: 700;
       font-size: 13px;
@@ -147,24 +144,26 @@
       min-height: 420px;
       transition: opacity 0.15s ease;
     }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
     .hero {
       text-align: center;
       max-width: 640px;
       margin: 0 auto 35px auto;
     }
     .avatar {
-      width: 84px;
-      height: 84px;
+      width: 88px;
+      height: 88px;
       background: linear-gradient(135deg, #38bdf8, #6366f1);
       color: #090d16;
-      font-size: 36px;
+      font-size: 38px;
       font-weight: 800;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 18px auto;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
     }
     h1 { font-size: 34px; margin: 0 0 12px 0; letter-spacing: -0.5px; }
     h1 span { color: var(--accent); }
@@ -300,18 +299,16 @@
       <a class="bookmark" href="https://wa.me" target="_blank">WhatsApp Direct ↗</a>
     </div>
 
-    <div class="viewport" id="screen"></div>
-
-    <div class="status-bar">
-      <span>David.dev Studio — Abuja, Nigeria</span>
-      <span>HTML5 • CSS3 • JavaScript • Responsive Web Design</span>
-    </div>
-  </div>
-
-  <script>
-    let currentTab = 'home';
-    let historyStack = ['home'];
-
-    const pages = {
-      home: {
-        url: 'https://github.io',
+    <div class="viewport" id="screen">
+      <!-- HOME TAB -->
+      <div id="page-home" class="page-section active">
+        <div class="hero">
+          <div class="avatar">D</div>
+          <h1>Websites That Turn Visitors Into <span>Customers</span></h1>
+          <p class="subtitle">Hi, I am <strong>David</strong> — a frontend web designer building fast, mobile-friendly websites with direct WhatsApp ordering for businesses, vendors, and creators.</p>
+          <div class="btn-group">
+            <button class="btn-primary" onclick="openTab('quote')">Calculate Your Website Price</button>
+            <button class="btn-secondary" onclick="openTab('portfolio')">See Live Examples</button>
+          </div>
+        </div>
+        <div class="grid">
