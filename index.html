@@ -6,86 +6,34 @@
   <title>David.dev — Web Design Studio</title>
   <style>
     * { box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #060911;
-      color: #f8fafc;
-      margin: 0;
-      padding: 20px 12px;
-      display: flex;
-      justify-content: center;
-    }
-    .browser {
-      background: #111827;
-      width: 100%;
-      max-width: 920px;
-      border-radius: 16px;
-      border: 1px solid #2d3748;
-      overflow: hidden;
-      box-shadow: 0 25px 50px rgba(0,0,0,0.7);
-    }
-    .top-bar {
-      background: #0b0f19;
-      padding: 12px 16px 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-    }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #060911; color: #f8fafc; margin: 0; padding: 20px 12px; display: flex; justify-content: center; }
+    .browser { background: #111827; width: 100%; max-width: 920px; border-radius: 16px; border: 1px solid #2d3748; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.7); }
+    .top-bar { background: #0b0f19; padding: 12px 16px 0; display: flex; align-items: center; gap: 6px; overflow-x: auto; }
     .dots { display: flex; gap: 6px; margin-right: 12px; padding-bottom: 12px; }
     .dot { width: 12px; height: 12px; border-radius: 50%; }
     .red { background: #ef4444; } .yellow { background: #f59e0b; } .green { background: #10b981; }
-    .tab {
-      background: #1e293b66; color: #94a3b8; border: none; padding: 10px 16px;
-      border-radius: 10px 10px 0 0; cursor: pointer; font-size: 13.5px; white-space: nowrap;
-    }
+    .tab { background: #1e293b66; color: #94a3b8; border: none; padding: 10px 16px; border-radius: 10px 10px 0 0; cursor: pointer; font-size: 13.5px; white-space: nowrap; }
     .tab.active { background: #111827; color: #38bdf8; font-weight: bold; }
-    .address-bar {
-      background: #111827; padding: 10px 16px; display: flex; align-items: center;
-      gap: 6px; border-bottom: 1px solid #1f2937;
-    }
-    .nav-btn {
-      background: transparent; border: none; color: #94a3b8; font-size: 17px;
-      cursor: pointer; padding: 5px 9px; border-radius: 6px;
-    }
+    .address-bar { background: #111827; padding: 10px 16px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #1f2937; }
+    .nav-btn { background: transparent; border: none; color: #94a3b8; font-size: 17px; cursor: pointer; padding: 5px 9px; border-radius: 6px; }
     .nav-btn:hover { background: #1e293b; color: #fff; }
-    .url-wrapper {
-      flex: 1; display: flex; align-items: center; background: #0b0f19;
-      border: 1px solid #2d3748; border-radius: 20px; padding: 0 14px;
-    }
-    .url-input {
-      flex: 1; background: transparent; border: none; color: #e2e8f0;
-      padding: 8px 0; font-size: 13.5px; outline: none;
-    }
-    .go-btn {
-      background: #38bdf8; color: #090d16; border: none; padding: 8px 18px;
-      border-radius: 20px; font-weight: bold; cursor: pointer;
-    }
-    .bookmarks {
-      background: #111827; padding: 8px 18px; border-bottom: 1px solid #2d3748;
-      display: flex; gap: 18px; font-size: 12.5px; overflow-x: auto;
-    }
+    .url-wrapper { flex: 1; display: flex; align-items: center; background: #0b0f19; border: 1px solid #2d3748; border-radius: 20px; padding: 0 14px; }
+    .url-input { flex: 1; background: transparent; border: none; color: #e2e8f0; padding: 8px 0; font-size: 13.5px; outline: none; }
+    .go-btn { background: #38bdf8; color: #090d16; border: none; padding: 8px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+    .bookmarks { background: #111827; padding: 8px 18px; border-bottom: 1px solid #2d3748; display: flex; gap: 18px; font-size: 12.5px; overflow-x: auto; }
     .bookmark { color: #94a3b8; text-decoration: none; cursor: pointer; white-space: nowrap; }
     .bookmark:hover { color: #38bdf8; }
     .viewport { padding: 40px 24px; min-height: 380px; transition: opacity 0.15s; }
     .page-section { display: none; text-align: center; }
     .page-section.active { display: block; }
-    .avatar {
-      width: 86px; height: 86px; background: linear-gradient(135deg, #38bdf8, #6366f1);
-      color: #090d16; font-size: 38px; font-weight: 800; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 16px; box-shadow: 0 0 28px rgba(56,189,248,0.4);
-    }
+    .avatar { width: 86px; height: 86px; background: linear-gradient(135deg, #38bdf8, #6366f1); color: #090d16; font-size: 38px; font-weight: 800; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 0 28px rgba(56,189,248,0.4); }
     h1 { font-size: 32px; margin: 0 0 10px; }
     h1 span { color: #38bdf8; }
     p { color: #94a3b8; max-width: 540px; margin: 0 auto 20px; line-height: 1.6; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; text-align: left; }
     .card { background: #1e293b; border: 1px solid #2d3748; border-radius: 12px; padding: 20px; }
     .card h3 { color: #38bdf8; margin: 0 0 8px; }
-    .btn {
-      display: inline-block; background: #38bdf8; color: #090d16; padding: 11px 22px;
-      border-radius: 8px; font-weight: bold; text-decoration: none; border: none; cursor: pointer;
-    }
+    .btn { display: inline-block; background: #38bdf8; color: #090d16; padding: 11px 22px; border-radius: 8px; font-weight: bold; text-decoration: none; border: none; cursor: pointer; }
     .calc-box { background: #1e293b; border: 1px solid #2d3748; border-radius: 12px; padding: 22px; max-width: 480px; margin: 0 auto; text-align: left; }
     .form-control { width: 100%; padding: 10px; margin: 6px 0 14px; background: #0b0f19; border: 1px solid #2d3748; border-radius: 8px; color: #fff; }
   </style>
@@ -115,7 +63,66 @@
       <span class="bookmark" onclick="openTab('home')">Start Page</span>
       <span class="bookmark" onclick="openTab('work')">Store Demo</span>
       <span class="bookmark" onclick="openTab('quote')">Quote Builder</span>
-     <script>
+      <span class="bookmark" onclick="openWhatsApp('Hi David!')">WhatsApp Direct ↗</span>
+    </div>
+
+    <div class="viewport" id="screen">
+      <div id="page-home" class="page-section active">
+        <div class="avatar">D</div>
+        <h1>Websites That Turn Visitors Into <span>Customers</span></h1>
+        <p>Hi, I'm <strong>David</strong> — a frontend web designer in Abuja building fast, mobile-friendly websites with direct WhatsApp ordering.</p>
+        <button class="btn" onclick="openTab('quote')">Calculate Your Website Price</button>
+        <div class="grid">
+          <div class="card"><h3>⚡ Mobile-Ready</h3><p style="margin:0; font-size:14px;">Built to load fast and look crisp on every phone screen.</p></div>
+          <div class="card"><h3>💬 WhatsApp Checkout</h3><p style="margin:0; font-size:14px;">1-click order buttons that open your WhatsApp chat directly.</p></div>
+        </div>
+      </div>
+
+      <div id="page-work" class="page-section">
+        <h1>Live <span>Portfolio</span></h1>
+        <p>Test how your business website will look to customers.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>NovaGadgets Store</h3>
+            <p style="font-size:14px;">Product showcase with pricing and 1-click WhatsApp order links.</p>
+            <a href="store.html" class="btn">Open Live Demo →</a>
+          </div>
+          <div class="card">
+            <h3>David.dev Browser Site</h3>
+            <p style="font-size:14px;">Interactive multi-tab portfolio with live Google search and quote builder.</p>
+            <button class="btn" onclick="openTab('home')">Viewing Now ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-quote" class="page-section">
+        <h1>Instant <span>Quote Builder</span></h1>
+        <div class="calc-box">
+          <label>Business Name</label>
+          <input type="text" id="clientBiz" class="form-control" placeholder="e.g., Abuja Luxury Hair">
+          <label>Website Package</label>
+          <select id="siteType" class="form-control" onchange="updateTotal()">
+            <option value="25000">Starter Link-in-Bio (₦25,000)</option>
+            <option value="45000" selected>Business Landing Page (₦45,000)</option>
+            <option value="75000">Multi-Page Pro Site (₦75,000)</option>
+          </select>
+          <label><input type="checkbox" class="addon" value="10000" onchange="updateTotal()"> WhatsApp Order Buttons (+₦10,000)</label><br><br>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="totalDisplay" style="font-size:22px; color:#38bdf8;">₦45,000</strong>
+            <button class="btn" onclick="sendQuote()">Send on WhatsApp →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-contact" class="page-section">
+        <h1>Work With <span>David</span></h1>
+        <p>Ready to launch your website? Message me directly on WhatsApp.</p>
+        <button class="btn" onclick="openWhatsApp('Hi David! I want to build a website.')">Chat on WhatsApp (+234 916 119 7732)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
     var historyList = ['home'];
     var historyIndex = 0;
 
@@ -126,60 +133,28 @@
         historyIndex = historyList.length - 1;
       }
       var tabs = document.querySelectorAll('.tab');
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].classList.remove('active');
-      }
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       var activeTab = document.getElementById('tab-' + page);
       if (activeTab) activeTab.classList.add('active');
 
       var pages = document.querySelectorAll('.page-section');
-      for (var j = 0; j < pages.length; j++) {
-        pages[j].classList.remove('active');
-      }
+      for (var j = 0; j < pages.length; j++) pages[j].classList.remove('active');
       var activePage = document.getElementById('page-' + page);
       if (activePage) activePage.classList.add('active');
 
       document.getElementById('urlBox').value = 'david.dev/' + page;
     }
 
-    function goBack() {
-      if (historyIndex > 0) {
-        historyIndex--;
-        openTab(historyList[historyIndex], false);
-      }
-    }
-
-    function goForward() {
-      if (historyIndex < historyList.length - 1) {
-        historyIndex++;
-        openTab(historyList[historyIndex], false);
-      }
-    }
-
-    function refreshPage() {
-      var s = document.getElementById('screen');
-      s.style.opacity = '0.2';
-      setTimeout(function() { s.style.opacity = '1'; }, 180);
-    }
-
-    function searchWeb() {
-      var q = document.getElementById('urlBox').value.trim();
-      if (!q) return;
-      var url = 'https://google.com' + encodeURIComponent(q);
-      window.open(url, '_blank');
-    }
-
     function openWhatsApp(text) {
-      var url = 'https://wa.me' + encodeURIComponent(text);
-      window.open(url, '_blank');
+      var s = String.fromCharCode(47);
+      var host = ['wa', 'me'].join('.');
+      window.open('https:' + s + s + host + s + '2349161197732?text=' + encodeURIComponent(text), '_blank');
     }
 
     function updateTotal() {
       var total = parseInt(document.getElementById('siteType').value) || 0;
       var addons = document.querySelectorAll('.addon:checked');
-      for (var i = 0; i < addons.length; i++) {
-        total += parseInt(addons[i].value);
-      }
+      for (var i = 0; i < addons.length; i++) total += parseInt(addons[i].value);
       document.getElementById('totalDisplay').innerText = '₦' + total.toLocaleString();
     }
 
