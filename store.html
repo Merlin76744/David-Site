@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>David.dev — Web Designer & Developer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e293b, #090d16);
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 15px;
+    }
+    .browser {
+      background-color: #1e293b;
+      width: 100%;
+      max-width: 860px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      overflow: hidden;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65);
+    }
+    .top-bar {
+      background-color: #0b1120;
+      padding: 12px 16px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .dots {
+      display: flex;
+      gap: 7px;
+      margin-right: 12px;
+      padding-bottom: 12px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .red { background: #ef4444; }
+    .yellow { background: #f59e0b; }
+    .green { background: #10b981; }
+    .tab {
+      background-color: #1e293b77;
+      color: #94a3b8;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px 10px 0 0;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .tab:hover { color: #ffffff; background-color: #1e293bbb; }
+    .tab.active {
+      background-color: #1e293b;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+    .address-bar {
+      background-color: #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .nav-btn:hover { background-color: #334155; color: white; }
+    .url-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 0 14px;
+    }
+    .url-wrapper:focus-within { border-color: #38bdf8; }
+    .lock { color: #10b981; font-size: 13px; margin-right: 8px; }
+    input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      padding: 8px 0;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .go-btn {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .bookmarks {
+      background-color: #1e293b;
+      padding: 6px 18px 10px 18px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      gap: 16px;
+      font-size: 12.5px;
+    }
+    .bookmark {
+      color: #94a3b8;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bookmark:hover { color: #38bdf8; }
+    .page-content {
+      padding: 45px 35px;
+      text-align: center;
+      min-height: 310px;
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #0f172a;
+      font-size: 34px;
+      font-weight: bold;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px auto;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+    }
+    h1 { margin: 0 0 10px 0; font-size: 32px; }
+    h1 span { color: #38bdf8; }
+    p { color: #cbd5e1; line-height: 1.6; max-width: 540px; margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+      text-align: left;
+    }
+    .card-box {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card-box h3 { color: #38bdf8; margin: 0 0 8px 0; font-size: 16px; }
+    .card-box p { font-size: 13.5px; margin: 0; }
+    .demo-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .demo-link:hover { text-decoration: underline; }
+    .cta-btn {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 12px 26px;
+      background-color: #38bdf8;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="browser">
+    <div class="top-bar">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <button class="tab active" id="tab-home" onclick="openTab('home')">Home</button>
+      <button class="tab" id="tab-about" onclick="openTab('about')">About Me</button>
+      <button class="tab" id="tab-services" onclick="openTab('services')">Services</button>
+      <button class="tab" id="tab-contact" onclick="openTab('contact')">Contact</button>
+    </div>
+
+    <div class="address-bar">
+      <button class="nav-btn" onclick="goBack()" title="Back">←</button>
+      <button class="nav-btn" onclick="refreshPage()" title="Refresh">↻</button>
+      <div class="url-wrapper">
+        <span class="lock">🔒</span>
+        <input type="text" id="urlBox" value="https://github.io" onkeydown="if(event.key==='Enter') searchWeb()">
+      </div>
+      <button class="go-btn" onclick="searchWeb()">Go</button>
+    </div>
+
+    <div class="bookmarks">
+      <span class="bookmark" onclick="openTab('home')">🏠 Start Page</span>
+      <span class="bookmark" onclick="openTab('services')">💼 Web Design</span>
+      <a class="bookmark" href="store.html">🛍️ Store Demo</a>
+      <span class="bookmark" onclick="openTab('contact')">📩 Hire David</span>
+    </div>
+
+    <div class="page-content" id="screen"></div>
+  </div>
+
+  <script>
+    let currentTab = 'home';
+    let historyStack = ['home'];
+
+    const pages = {
+      home: {
+        url: 'https://github.io',
+        html: `
+          <div class="avatar">D</div>
+          <h1>David<span>.dev</span></h1>
+          <p>Web Designer & Frontend Developer. I build fast, modern, mobile-friendly websites for brands, creators, and businesses.</p>
+          <button class="cta-btn" onclick="openTab('services')">Explore My Work</button>
+        `
+      },
+      about: {
+        url: 'https://github.io',
+        html: `
+          <h1>About <span>David</span></h1>
+          <p>Hi! I am David, a passionate web developer building clean digital experiences from scratch using HTML5, CSS3, and JavaScript.</p>
+          <div class="grid">
+            <div class="card-box">
+              <h3>Clean Design</h3>
+              <p>Focused on dark-mode aesthetics, readable typography, and smooth user interfaces.</p>
+            </div>
+            <div class="card-box">
+              <h3>Fast Performance</h3>
+              <p>Lightweight websites that load instantly on any phone or laptop browser.</p>
+            </div>
+          </div>
+        `
+      },
+      services: {
+        url: 'https://github.io',
+        html: `
+          <h1>What I <span>Build</span></h1>
+          <p>Need an online presence? Here are the websites I can create for you:</p>
+          <div class="grid">
+            <div class="card-box">
+              <h3>Business & Gadget Stores</h3>
+              <p>Clean one-page websites to showcase your brand, products, and WhatsApp order link.</p>
+              <a href="store.html" class="demo-link">View Live Store Demo →</a>
+            </div>
+            <div class="card-box">
+              <h3>Personal Portfolios</h3>
+              <p>Custom Link-in-Bio and portfolio sites for creators, freelancers, and professionals.</p>
+            </div>
+            <div class="card-box">
+              <h3>Custom Web Layouts</h3>
+              <p>Interactive browser-inspired designs tailored to your style and colors.</p>
+            </div>
+          </div>
+        `
+      },
+      contact: {
+        url: 'https://github.io',
+        html: `
+          <h1>Work With <span>David</span></h1>
+          <p>Ready to launch your own website? Reach out directly and let's bring your idea online.</p>
+          <a href="https://wa.me" target="_blank" class="cta-btn">Chat on WhatsApp</a>
+        `
+      }
+    };
+
+    function openTab(page, saveHistory = true) {
+      currentTab = page;
+      if (saveHistory && historyStack[historyStack.length - 1] !== page) {
+        historyStack.push(page);
+      }
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + page).classList.add('active');
+      document.getElementById('urlBox').value = pages[page].url;
+      document.getElementById('screen').innerHTML = pages[page].html;
+    }
+
+    function goBack() {
+      if (historyStack.length > 1) {
+        historyStack.pop();
+        openTab(historyStack[historyStack.length - 1], false);
+      }
+    }
+
+    function refreshPage() {
+      const screen = document.getElementById('screen');
+      screen.style.opacity = '0.3';
+      setTimeout(() => {
+        openTab(currentTab, false);
+        screen.style.opacity = '1';
+      }, 150);
+    }
+
+    function searchWeb() {
+      const query = document.getElementById('urlBox').value;
+      window.open('https://google.com' + encodeURIComponent(query), '_blank');
+    }
+
+    openTab('home', false);
+  </script>
+
+</body>
+</html>
