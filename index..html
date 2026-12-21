@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>David.dev</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .browser {
+      background-color: #1e293b;
+      width: 90%;
+      max-width: 750px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .top-bar {
+      background-color: #0b1120;
+      padding: 10px 15px 0 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dots {
+      display: flex;
+      gap: 6px;
+      margin-right: 10px;
+      padding-bottom: 10px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .red { background: #ef4444; }
+    .yellow { background: #f59e0b; }
+    .green { background: #10b981; }
+    .tab {
+      background-color: #334155;
+      color: #cbd5e1;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab.active {
+      background-color: #1e293b;
+      color: #38bdf8;
+      font-weight: bold;
+    }
+    .address-bar {
+      background-color: #1e293b;
+      padding: 10px 15px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      gap: 8px;
+    }
+    input {
+      flex: 1;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 20px;
+      outline: none;
+    }
+    .go-btn {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .page-content {
+      padding: 50px 30px;
+      text-align: center;
+      min-height: 220px;
+    }
+    h1 { color: #38bdf8; margin-top: 0; }
+    p { color: #cbd5e1; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <div class="browser">
+    <div class="top-bar">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <button class="tab active" onclick="openTab('home', this)">Home</button>
+      <button class="tab" onclick="openTab('about', this)">About Me</button>
+      <button class="tab" onclick="openTab('projects', this)">Projects</button>
+    </div>
+
+    <div class="address-bar">
+      <input type="text" id="urlBox" value="https://david.dev" placeholder="Search Google or type a URL...">
+      <button class="go-btn" onclick="searchWeb()">Go</button>
+    </div>
+
+    <div class="page-content" id="screen">
+      <h1>David.dev</h1>
+      <p>Hi! My name is David and I build modern websites from scratch.</p>
+    </div>
+  </div>
+
+  <script>
+    function openTab(page, clickedTab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      clickedTab.classList.add('active');
+
+      const screen = document.getElementById('screen');
+      const urlBox = document.getElementById('urlBox');
+
+      if (page === 'home') {
+        urlBox.value = 'https://david.dev';
+        screen.innerHTML = '<h1>David.dev</h1><p>Hi! My name is David and I build modern websites from scratch.</p>';
+      } else if (page === 'about') {
+        urlBox.value = 'https://david.dev';
+        screen.innerHTML = '<h1>About David</h1><p>I am learning HTML, CSS, and JavaScript to build cool things on the web.</p>';
+      } else if (page === 'projects') {
+        urlBox.value = 'https://david.dev';
+        screen.innerHTML = '<h1>My Projects</h1><p>1. David.dev Browser Site (Live!)</p>';
+      }
+    }
+
+    function searchWeb() {
+      const query = document.getElementById('urlBox').value;
+      window.open('https://google.com' + encodeURIComponent(query), '_blank');
