@@ -115,79 +115,30 @@
       <span class="bookmark" onclick="openTab('home')">Start Page</span>
       <span class="bookmark" onclick="openTab('work')">Store Demo</span>
       <span class="bookmark" onclick="openTab('quote')">Quote Builder</span>
-      <span class="bookmark" onclick="openWhatsApp('Hi David!')">WhatsApp Direct ↗</span>
-    </div>
+     <script>
+    var historyList = ['home'];
+    var historyIndex = 0;
 
-    <div class="viewport" id="screen">
-      <div id="page-home" class="page-section active">
-        <div class="avatar">D</div>
-        <h1>Websites That Turn Visitors Into <span>Customers</span></h1>
-        <p>Hi, I'm <strong>David</strong> — a frontend web designer in Abuja building fast, mobile-friendly websites with direct WhatsApp ordering.</p>
-        <button class="btn" onclick="openTab('quote')">Calculate Your Website Price</button>
-        <div class="grid">
-          <div class="card"><h3>⚡ Mobile-Ready</h3><p style="margin:0; font-size:14px;">Built to load fast and look crisp on every phone screen.</p></div>
-          <div class="card"><h3>💬 WhatsApp Checkout</h3><p style="margin:0; font-size:14px;">1-click order buttons that open your WhatsApp chat directly.</p></div>
-        </div>
-      </div>
-
-      <div id="page-work" class="page-section">
-        <h1>Live <span>Portfolio</span></h1>
-        <p>Test how your business website will look to customers.</p>
-        <div class="grid">
-          <div class="card">
-            <h3>NovaGadgets Store</h3>
-            <p style="font-size:14px;">Product showcase with pricing and 1-click WhatsApp order links.</p>
-            <a href="store.html" class="btn">Open Live Demo →</a>
-          </div>
-          <div class="card">
-            <h3>David.dev Browser Site</h3>
-            <p style="font-size:14px;">Interactive multi-tab portfolio with live Google search and quote builder.</p>
-            <button class="btn" onclick="openTab('home')">Viewing Now ✓</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="page-quote" class="page-section">
-        <h1>Instant <span>Quote Builder</span></h1>
-        <div class="calc-box">
-          <label>Business Name</label>
-          <input type="text" id="clientBiz" class="form-control" placeholder="e.g., Abuja Luxury Hair">
-          <label>Website Package</label>
-          <select id="siteType" class="form-control" onchange="updateTotal()">
-            <option value="25000">Starter Link-in-Bio (₦25,000)</option>
-            <option value="45000" selected>Business Landing Page (₦45,000)</option>
-            <option value="75000">Multi-Page Pro Site (₦75,000)</option>
-          </select>
-          <label><input type="checkbox" class="addon" value="10000" onchange="updateTotal()"> WhatsApp Order Buttons (+₦10,000)</label><br><br>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong id="totalDisplay" style="font-size:22px; color:#38bdf8;">₦45,000</strong>
-            <button class="btn" onclick="sendQuote()">Send on WhatsApp →</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="page-contact" class="page-section">
-        <h1>Work With <span>David</span></h1>
-        <p>Ready to launch your website? Message me directly on WhatsApp.</p>
-        <button class="btn" onclick="openWhatsApp('Hi David! I want to build a website.')">Chat on WhatsApp (+234 916 119 7732)</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    let historyList = ['home'];
-    let historyIndex = 0;
-
-    function openTab(page, addToHistory = true) {
-      if (addToHistory && historyList[historyIndex] !== page) {
+    function openTab(page, save) {
+      if (save !== false && historyList[historyIndex] !== page) {
         historyList = historyList.slice(0, historyIndex + 1);
         historyList.push(page);
         historyIndex = historyList.length - 1;
       }
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.getElementById('tab-' + page).classList.add('active');
-      document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + page).classList.add('active');
+      var tabs = document.querySelectorAll('.tab');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+      }
+      var activeTab = document.getElementById('tab-' + page);
+      if (activeTab) activeTab.classList.add('active');
+
+      var pages = document.querySelectorAll('.page-section');
+      for (var j = 0; j < pages.length; j++) {
+        pages[j].classList.remove('active');
+      }
+      var activePage = document.getElementById('page-' + page);
+      if (activePage) activePage.classList.add('active');
+
       document.getElementById('urlBox').value = 'david.dev/' + page;
     }
 
@@ -205,14 +156,40 @@
       }
     }
 
+    function refreshPage() {
+      var s = document.getElementById('screen');
+      s.style.opacity = '0.2';
+      setTimeout(function() { s.style.opacity = '1'; }, 180);
+    }
+
+    function searchWeb() {
+      var q = document.getElementById('urlBox').value.trim();
+      if (!q) return;
+      var url = 'https://google.com' + encodeURIComponent(q);
+      window.open(url, '_blank');
+    }
+
+    function openWhatsApp(text) {
+      var url = 'https://wa.me' + encodeURIComponent(text);
+      window.open(url, '_blank');
+    }
+
     function updateTotal() {
-      let total = parseInt(document.getElementById('siteType').value) || 0;
-      document.querySelectorAll('.addon:checked').forEach(b => total += parseInt(b.value));
+      var total = parseInt(document.getElementById('siteType').value) || 0;
+      var addons = document.querySelectorAll('.addon:checked');
+      for (var i = 0; i < addons.length; i++) {
+        total += parseInt(addons[i].value);
+      }
       document.getElementById('totalDisplay').innerText = '₦' + total.toLocaleString();
     }
+
     function sendQuote() {
-      const biz = document.getElementById('clientBiz').value.trim() || 'My Business';
-      const total = document.getElementById('totalDisplay').innerText;
+      var biz = document.getElementById('clientBiz').value.trim() || 'My Business';
+      var total = document.getElementById('totalDisplay').innerText;
       openWhatsApp('Hi David! Business: ' + biz + ' | Estimated Quote: ' + total);
     }
+
     document.getElementById('urlBox').value = 'david.dev/home';
+  </script>
+</body>
+</html>
